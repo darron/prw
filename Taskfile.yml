@@ -1,0 +1,45 @@
+version: "3"
+
+tasks:
+  build:
+    desc: Build bin/prw
+    cmds: ["make build"]
+  build-example:
+    desc: Build the Go watch example
+    cmds: ["make build-example"]
+  test:
+    desc: Run all Go tests
+    cmds: ["make test"]
+  race:
+    desc: Run the race detector
+    cmds: ["make race"]
+  vet:
+    desc: Run go vet
+    cmds: ["make vet"]
+  fmt:
+    desc: Format Go sources
+    cmds: ["make fmt"]
+  lint:
+    desc: Check formatting and lint
+    cmds: ["make lint"]
+  test-release:
+    desc: Test packaging and Homebrew
+    cmds: ["make test-release"]
+  fuzz:
+    desc: Fuzz the PR URL parser
+    cmds: ["make fuzz"]
+  fuzz-sustained:
+    desc: Run bounded CI fuzzing
+    cmds: ["make fuzz-sustained"]
+  vuln:
+    desc: Run govulncheck
+    cmds: ["make vuln"]
+  smoke:
+    desc: Exercise the built CLI
+    cmds: ["make smoke"]
+  check:
+    desc: Run development checks
+    cmds: ["make check"]
+  smoke-launchd:
+    desc: Exercise a temporary macOS LaunchAgent and verify cleanup
+    cmds: ["make smoke-launchd"]
