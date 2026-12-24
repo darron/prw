@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.1.0 — 2026-12-23
 
 - Add the Go watcher and `prw` CLI for single-PR event, merge and release goals.
 - Combine reviews and comments, preserve inline locations and resume delivered

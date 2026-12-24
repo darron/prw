@@ -4,6 +4,10 @@ The release target is `darron/prw` and the binary formula belongs to
 `darron/homebrew-tap`. No release is created by a build, a push or a tag
 alone.
 
+Private repositories skip automatic and manual tap dispatch. After making
+the repository public and completing the tap setup, run **Update Homebrew
+after release** from main with the existing stable tag. No rebuild is needed.
+
 ## One-time setup
 
 1. Check `git rev-parse --show-object-format`. Create the GitHub repository

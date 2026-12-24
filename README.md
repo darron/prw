@@ -5,7 +5,20 @@ polls GitHub, streams JSON lines and exits when you need to act.
 
 ## Start here
 
-Build from this checkout with Go 1.26 or newer on macOS or Linux.
+Download the archive for your platform from [GitHub Releases](https://github.com/darron/prw/releases/latest).
+Choose `darwin` for macOS or `linux` for Linux, then `arm64` for Apple Silicon
+or ARM64 Linux and `amd64` for Intel or AMD x86-64. Verify the archive with
+its companion checksum before extracting it. For example, on Apple Silicon
+with both files in the current directory, run
+
+```sh
+shasum -a 256 -c prw_0.1.0_darwin_arm64.tar.gz.sha256
+tar -xzf prw_0.1.0_darwin_arm64.tar.gz
+./prw version
+./prw watch --repo owner/repo --pr 42 --until merged --timeout 30m
+```
+
+To build from this checkout, use Go 1.26 or newer on macOS or Linux.
 
 ```sh
 make build
@@ -21,9 +34,6 @@ omit `--repo` inside a checkout where `gh repo view` can identify the repository
 ./bin/prw comments --repo owner/repo --pr 42 --json
 ./bin/prw watch --repo owner/repo --pr 42 --until release --workflow release.yml --timeout 1h
 ```
-
-The first public release is pending. The planned Homebrew command is
-`brew install darron/tap/prw`. See [release setup](docs/releasing.md).
 
 By default, prw tries `GH_TOKEN`, `GITHUB_TOKEN`, then the existing GitHub CLI
 login. Anonymous access is the fallback for public repositories. Use

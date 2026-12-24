@@ -158,7 +158,8 @@ jobs:
 
   homebrew:
     needs: [build, publish]
-    if: github.event_name == 'release' || inputs.update_homebrew
+    # The public tap must be able to download the release without credentials.
+    if: github.event.repository.private == false && (github.event_name == 'release' || inputs.update_homebrew)
     uses: ./.github/workflows/update-homebrew.yml
     with:
       tag: ${{ needs.build.outputs.tag }}
