@@ -27,7 +27,9 @@ const daemonHelp = `Usage: prw daemon [command]
   logs [-n N] [-f] Show the last N log lines (default 50), optionally follow
   run              Run in the foreground (same as prw daemon)
 
-Use prw daemon install once per user, or use brew services start prw.
+With Homebrew, use brew services start prw and brew services stop prw.
+For a direct download or source build, use prw daemon install once per user.
+Use only one service manager.
 Run prw ps to see active watches.
 `
 

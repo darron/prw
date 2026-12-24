@@ -5,34 +5,30 @@ polls GitHub, streams JSON lines and exits when you need to act.
 
 ## Start here
 
-Download the archive for your platform from [GitHub Releases](https://github.com/darron/prw/releases/latest).
-Choose `darwin` for macOS or `linux` for Linux, then `arm64` for Apple Silicon
-or ARM64 Linux and `amd64` for Intel or AMD x86-64. Verify the archive with
-its companion checksum before extracting it. For example, on Apple Silicon
-with both files in the current directory, run
+Install with [Homebrew](https://brew.sh) on macOS or Linux. The formula
+downloads the release binary for your platform. You don't need Go.
 
 ```sh
-shasum -a 256 -c prw_0.1.0_darwin_arm64.tar.gz.sha256
-tar -xzf prw_0.1.0_darwin_arm64.tar.gz
-./prw version
-./prw watch --repo owner/repo --pr 42 --until merged --timeout 30m
+brew install darron/tap/prw
+prw version
 ```
 
-To build from this checkout, use Go 1.26 or newer on macOS or Linux.
+Use `brew upgrade darron/tap/prw` to update. You can also
+[download a release or build from source](#other-installation-options).
+
+## Watch a pull request
 
 ```sh
-make build
-./bin/prw version
-./bin/prw watch --repo owner/repo --pr 42 --until merged --timeout 30m
+prw watch --repo owner/repo --pr 42 --until merged --timeout 30m
 ```
 
 Replace `owner/repo` and `42` with your PR. Use `--url` for a pasted link, or
 omit `--repo` inside a checkout where `gh repo view` can identify the repository.
 
 ```sh
-./bin/prw watch --url https://github.com/owner/repo/pull/42 --until event
-./bin/prw comments --repo owner/repo --pr 42 --json
-./bin/prw watch --repo owner/repo --pr 42 --until release --workflow release.yml --timeout 1h
+prw watch --url https://github.com/owner/repo/pull/42 --until event
+prw comments --repo owner/repo --pr 42 --json
+prw watch --repo owner/repo --pr 42 --until release --workflow release.yml --timeout 1h
 ```
 
 By default, prw tries `GH_TOKEN`, `GITHUB_TOKEN`, then the existing GitHub CLI
@@ -43,20 +39,18 @@ read-only. Authenticated requests are recommended for sustained watches.
 
 ## Run the shared watcher at login
 
-A standalone watch works immediately. To share GitHub clients across watches,
-run this once from the location where you plan to keep the executable.
+A standalone watch works immediately. To share GitHub clients across watches
+and start the daemon at login, run these commands as your normal user.
 
 ```sh
-./bin/prw daemon install
-./bin/prw daemon status
-./bin/prw ps
+brew services start prw
+prw daemon status --json
+prw ps
 ```
 
-Installation starts a per-user macOS LaunchAgent or Linux systemd user
-service and checks its socket. No sudo is needed. Repeat `daemon install`
-after upgrading or moving the executable. An unchanged healthy daemon keeps
-running. Use `daemon logs` for diagnostics and `daemon uninstall` to remove
-the service. Homebrew users can instead use `brew services start prw`.
+Use `brew services restart prw` after upgrading and `brew services stop prw`
+to disable startup. If you installed the binary directly, use
+`prw daemon install` for a macOS LaunchAgent or Linux systemd user service.
 Choose one service manager. [See lifecycle commands and paths](docs/integrations.md).
 
 ## What wakes the caller
@@ -118,9 +112,38 @@ Lists replace prior lists. Use `[]` to clear one in YAML. Inspect the resolved
 settings without starting a watch or printing credentials.
 
 ```sh
-./bin/prw config show --pr 42 --no-checks=false
-./bin/prw comments --pr 42 --since 2026-12-01T00:00:00Z --author sam,lee --exclude-author ci
+prw config show --pr 42 --no-checks=false
+prw comments --pr 42 --since 2026-12-01T00:00:00Z --author sam,lee --exclude-author ci
 ```
+
+## Other installation options
+
+### Download a release
+
+Download the archive for your platform from [GitHub Releases](https://github.com/darron/prw/releases/latest).
+Choose `darwin` for macOS or `linux` for Linux, then `arm64` for Apple Silicon
+or ARM64 Linux and `amd64` for Intel or AMD x86-64. Verify the archive with
+its companion checksum before extracting it. For example, on Apple Silicon
+with both files in the current directory, run
+
+```sh
+shasum -a 256 -c prw_0.1.0_darwin_arm64.tar.gz.sha256
+tar -xzf prw_0.1.0_darwin_arm64.tar.gz
+./prw version
+```
+
+Use `./prw` in the examples above or move the executable to a directory on your `PATH`.
+
+### Build from source
+
+To build from this checkout, use Go 1.26 or newer on macOS or Linux.
+
+```sh
+make build
+./bin/prw version
+```
+
+Use `./bin/prw` in the examples above.
 
 ## Further reading
 

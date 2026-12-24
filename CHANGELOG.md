@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Put Homebrew first in installation guides and CLI service examples.
+
 ## v0.1.0 — 2026-12-23
 
 - Add the Go watcher and `prw` CLI for single-PR event, merge and release goals.

@@ -1,5 +1,8 @@
 # Use prw from a coding agent
 
+Install with `brew install darron/tap/prw` on macOS or Linux, or use the
+[other installation options](../README.md#other-installation-options).
+
 Start one bounded watch in the harness's attached async runner. Keep the
 process handle and await completion. Backgrounding with `&`, detaching with
 `nohup` or running only the daemon can leave the agent asleep after a blocker.

@@ -2,7 +2,32 @@
 
 ## Shared daemon
 
-### Install and manage
+### Homebrew
+
+A watch can run without a daemon. To start one at login, use Homebrew as
+your normal user. If you already used the native installer, run
+`prw daemon uninstall` before starting the Homebrew service. Use only one
+manager per socket.
+
+```sh
+brew install darron/tap/prw
+brew services start prw
+prw daemon status --json
+prw ps --json
+```
+
+Look for `"running":true` and `"manager":"homebrew"`. The `installed` field
+only tracks the native service definition and can be false here.
+
+To upgrade a running service, run `brew upgrade darron/tap/prw` followed by
+`brew services restart prw`. Use `brew services stop prw` to disable startup
+or before switching to the native installer.
+
+### Native installation
+
+Use the native installer for downloaded or source-built executables, or
+for custom state, runtime or queue directories. Homebrew uses its stable
+opt path and the service manager's environment.
 
 From a logged-in terminal, run `prw daemon install` as your normal user.
 Use `./bin/prw` in place of `prw` if you built from source. The installer
@@ -35,7 +60,7 @@ login session. On Linux the unit lives at
 `~/.config/systemd/user/prw.service`). It requires a working
 `systemctl --user` session. Both managers restart the process after a crash.
 
-### Upgrades and diagnostics
+### Native upgrades and diagnostics
 
 Keep the executable at a stable path. The installer preserves a symlink
 when it identifies the running binary. Repeat `prw daemon install` after
@@ -57,22 +82,6 @@ The log has mode 0600. At startup, a log of at least 1 MiB rotates to
 `daemon.log.1`. Foreground runs report to stderr. If the program cannot
 start at all, inspect `launchctl print "gui/$(id -u)/com.github.darron.prw"`
 or `systemctl --user status prw.service`.
-
-### Homebrew
-
-The release formula also supports Homebrew service management. Use one
-manager per socket. To switch to Homebrew, first run `prw daemon uninstall`.
-To switch back, stop the Homebrew service before running `prw daemon install`.
-
-```sh
-brew services start prw
-prw daemon status --json
-brew services restart prw
-brew services stop prw
-```
-
-Homebrew uses its stable opt path and the service manager's environment.
-Choose native installation for custom state, runtime or queue directories.
 
 ### Connection and replay
 

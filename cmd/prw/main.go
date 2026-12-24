@@ -29,10 +29,13 @@ const help = `Usage: prw <command> [options]
   ps [--json]  List attached watches without querying GitHub
   version      Print version and build revision
 
-  prw daemon install
   prw watch --repo owner/repo --pr 42 --until merged --timeout 30m
   prw watch --url https://github.com/owner/repo/pull/42 --until release --workflow release.yml
   prw comments --repo owner/repo --pr 42 --json
+
+Optional login service (choose one):
+  brew services start prw   Homebrew
+  prw daemon install        Direct download or source build
 
 Run prw watch --help for options. Exit 0 for success, 3 for a blocker,
 8 for timeout, 1 for runtime errors, 2 for usage, 130 for cancellation.

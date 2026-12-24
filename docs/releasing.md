@@ -1,12 +1,23 @@
 # Release and Homebrew setup
 
-The release target is `darron/prw` and the binary formula belongs to
-`darron/homebrew-tap`. No release is created by a build, a push or a tag
-alone.
+For normal installation on macOS or Linux, use Homebrew.
 
-Private repositories skip automatic and manual tap dispatch. After making
-the repository public and completing the tap setup, run **Update Homebrew
-after release** from main with the existing stable tag. No rebuild is needed.
+```sh
+brew install darron/tap/prw
+prw version
+```
+
+See the [quick start](../README.md#start-here) for usage and
+[service setup](integrations.md#homebrew) for login startup.
+
+## How publishing works
+
+Publishing a stable [GitHub release](https://github.com/darron/prw/releases)
+starts [Publish release binaries](../.github/workflows/release-binaries.yml).
+Once the assets are available, [Update Homebrew after release](../.github/workflows/update-homebrew.yml)
+dispatches [Update prw](https://github.com/darron/homebrew-tap/actions/workflows/update-prw.yml)
+in the tap. A push or tag alone does not create a release. Private
+repositories skip automatic and manual tap dispatch.
 
 ## One-time setup
 
@@ -36,8 +47,9 @@ after release** from main with the existing stable tag. No rebuild is needed.
 - Set `Version` in `types.go`, date the changelog entry, run `make check race`
   and confirm hosted CI passes for the intended revision.
 - Tag that commit with a matching stable `vMAJOR.MINOR.PATCH` version. Publish
-  a GitHub release with a short summary. Leave the release open for asset
-  uploads. Drafts and prereleases are skipped.
+  a GitHub release with `brew install darron/tap/prw` first in the install
+  instructions, followed by any manual downloads. Leave the release open
+  for asset uploads. Drafts and prereleases are skipped.
 - Watch **Publish release binaries**. It checks out the resolved revision,
   builds the CLI for Linux and macOS on amd64 and arm64, verifies metadata
   and checksums, and runs native Linux and macOS smoke tests. A separate
@@ -65,3 +77,19 @@ or a moved tag fail publication. Manual backfill requires selecting
 `update_homebrew` to dispatch the tap. Retry just the tap with **Update
 Homebrew after release**. Downgrades and altered same-version formulas are
 refused. Use a new version when the executable changes.
+
+To retry the tap after the archives are published, substitute the release
+tag in this command and check both repositories' Actions runs.
+
+```sh
+gh workflow run update-homebrew.yml --repo darron/prw --ref main -f tag=v0.1.0
+```
+
+If GitHub returns HTTP 403 during dispatch, check that the token stored in
+`darron/prw` has [Actions write access](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event)
+to **darron/homebrew-tap**. A tap maintainer can also run the same validation
+and publication directly without rebuilding the release.
+
+```sh
+gh workflow run update-prw.yml --repo darron/homebrew-tap --ref main -f tag=v0.1.0
+```

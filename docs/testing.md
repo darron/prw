@@ -33,6 +33,24 @@ Use a separate `XDG_STATE_HOME` for a clean replay test.
 
 ### Service checks
 
+To check the published formula on a machine without an existing prw service,
+run the following as your normal user.
+
+```sh
+brew install darron/tap/prw
+brew test darron/tap/prw
+prw version
+brew services start prw
+prw daemon status --json
+brew services restart prw
+prw daemon status --json
+brew services stop prw
+prw daemon status --json
+```
+
+Check for a running daemon managed by Homebrew, a new PID after restart
+and `running` set to false after stopping.
+
 Run `make smoke-launchd` or `task smoke-launchd` from a logged-in macOS GUI
 session. The test builds a temporary executable with a unique job label
 and separate home, state and runtime directories. It installs the test
@@ -57,5 +75,12 @@ crash recovery, stop, upgrade, private logs and removal. Homebrew rendered
 both service formats from a generated formula. The Linux arm64 binary ran
 in Debian and the unit passed systemd syntax verification.
 
-These results do not cover hosted CI, public distribution, installation
-from the tap, a real Graphite queue or a live systemd user session.
+## Homebrew validation on 2026-12-24
+
+The [tap workflow](https://github.com/darron/homebrew-tap/actions/runs/51653136382)
+verified all four public v0.1.0 archives and published the formula.
+On Apple Silicon, `brew test darron/tap/prw` passed and the installed
+executable matched the released binary byte for byte. The launchd service
+passed the start, restart and stop checks above.
+
+These checks do not cover a real Graphite queue or a live systemd user session.
